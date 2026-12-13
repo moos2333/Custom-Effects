@@ -113,8 +113,9 @@ public final class EffectHandler {
         if (data.length < 3) return;
         Potion potion = Potion.getPotionById(data[0]);
         if (potion == null) return;
-        int duration = Math.max(data[1], minDuration);
-        if (duration <= 0) return;
+        int configuredDuration = data[1];
+        if (configuredDuration <= 0) return;
+        int duration = Math.max(configuredDuration, minDuration);
         int amplifier = Math.max(0, data[2]);
 
         PotionEffect existing = receiver.getActivePotionEffect(potion);
